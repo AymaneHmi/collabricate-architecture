@@ -28,7 +28,7 @@ I don't pitch Collabricate as a "Frame.io alternative". It's a small tool that d
 
 ```mermaid
 flowchart LR
-    Browser["Browser (React / Next.js)"] -->|REST| API["Laravel API"]
+    Browser["Browser (React)"] -->|REST| API["Laravel API"]
     Browser -->|"multipart upload (direct)"| S3[("AWS S3")]
     API --> DB[("MySQL")]
     API --> Redis["Redis (cache and queues)"]
@@ -38,7 +38,7 @@ flowchart LR
     API --> Stripe["Stripe"]
 ```
 
-- **Frontend:** React, Next.js and TypeScript, styled with Tailwind v4.
+- **Frontend:** React and TypeScript, styled with Tailwind v4.
 - **Backend:** Laravel with MySQL and Redis. Login is Google sign-in or an emailed code, no passwords.
 - **Uploads:** the browser sends files straight to S3 in parts, so big files never go through my server. Editors upload files of several GB, and a 16 MB part size with a few parts in parallel keeps it fast and lets it recover from a failed part.
 - **Video processing:** a task on ECS runs FFmpeg to make a small proxy video for reviewing, plus thumbnails. As an example, a 132 MB test video became a 2.9 MB proxy. When it's done, it tells Laravel, which finishes the records.
@@ -99,4 +99,4 @@ I later moved everything to AWS (S3 for storage, ECS for processing), and the mo
 
 ## Stack
 
-Laravel, MySQL, Redis, React, Next.js, TypeScript, Tailwind v4, AWS S3, AWS ECS, FFmpeg, Stripe, Playwright, GitHub Actions.
+Laravel, MySQL, Redis, React, TypeScript, Tailwind v4, AWS S3, AWS ECS, FFmpeg, Stripe, Playwright, GitHub Actions.
